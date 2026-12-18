@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | À compléter | ETU<numéro> | À compléter |
+| Étudiant B | À compléter | ETU<numéro> | À compléter |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : À compléter après création du dépôt. 
 
 ---
 
@@ -80,7 +80,13 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ## Nos décisions
 
-(Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
+- Les routes et les règles R1 à R8 ainsi que le bonus B1 sont dans `public/index.php`.
+- `afficherPage()` recharge les réservations et les menus après chaque action.
+- `dateValide()` vérifie le format et l'existence réelle des dates sans consulter l'horloge.
+- `calculerMontant()` applique les étapes R5, R6 et R7 dans l'ordre demandé, uniquement avec des entiers.
+- Les requêtes SQL qui reçoivent des valeurs utilisent `prepare()` et `execute()`.
+- R4 ne compte que les réservations dont le statut est `confirmee`. B1 est vérifiée après R4.
+- Les journaux contiennent des champs à compléter : les noms, numéros d'étudiant, relectures, tests réellement effectués et hashes doivent être renseignés par le binôme.
 
 ---
 
@@ -88,12 +94,12 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les contrôles du navigateur améliorent le confort, mais ils peuvent être contournés ou désactivés et une requête peut être envoyée directement. Le serveur doit donc vérifier lui-même toutes les valeurs avant l'enregistrement.
+2. La règle est appliquée dans la requête de disponibilité R4 avec `WHERE statut = 'confirmee'`. Si on oubliait cette condition, les réservations annulées seraient encore comptées et Mme Hanta verrait de fausses indisponibilités : le site pourrait refuser des demandes alors que des places sont libres.
+3. Un nom vide avec une date impossible viole R1 et R2. Comme R1 est vérifiée avant R2, le message affiché est celui de R1. L'ordre fixe rend le résultat prévisible et évite d'afficher plusieurs erreurs à la fois.
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. Les nombres à virgule sont représentés en binaire avec une précision limitée. En PHP, `0.1 + 0.2 == 0.3` donne `false` à cause de cette approximation. Les entiers en Ariary évitent ces erreurs de précision pour les montants et les remboursements.
+2. On conserve la ligne pour garder l'historique. Une suppression ferait notamment perdre la date de réservation d'origine et les informations d'annulation (date d'annulation et remboursement). Elle ferait aussi disparaître la trace du client et de la réservation.
+3. Passer la date du jour en paramètre rend les tests reproductibles, quelle que soit la date réelle du serveur. Cela permet aussi de tester précisément les limites (2, 3, 6 ou 7 jours) sans devoir attendre une date particulière.
